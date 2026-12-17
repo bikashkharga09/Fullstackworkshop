@@ -1,5 +1,4 @@
 <?php
-// Add and edit use the same checks.
 if (!isset($pdo)) {
     exit;
 }
@@ -22,7 +21,6 @@ if (filter_var($weeks, FILTER_VALIDATE_INT) === false || $weeks < 1 || $weeks > 
     $errors[] = 'Weeks must be a whole number from 1 to 255.';
 }
 
-// An image is optional. Check its actual type before saving it.
 $image = null;
 $file = $_FILES['file'] ?? null;
 $allowed = [

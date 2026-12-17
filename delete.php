@@ -3,7 +3,6 @@ require 'connect.php';
 $course = getCourse($pdo);
 $error = '';
 
-// Opening this page only shows the question.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $stmt = $pdo->prepare('DELETE FROM Week4Courses WHERE id = ?');

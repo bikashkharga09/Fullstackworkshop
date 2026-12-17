@@ -13,7 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         try {
-            // COALESCE keeps the old image if the new image is null.
             $stmt = $pdo->prepare('UPDATE Week4Courses
                 SET title = ?, description = ?, course_level = ?, weeks = ?,
                     image = COALESCE(?, image)

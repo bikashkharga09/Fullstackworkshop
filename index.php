@@ -1,7 +1,6 @@
 <?php
 require 'connect.php';
 
-// The search form puts q and filter in the address.
 $search = textField($_GET, 'q');
 $filter = textField($_GET, 'filter');
 $page = max(1, (int) textField($_GET, 'page'));
@@ -14,7 +13,6 @@ if ($filter !== '') {
     $params['level'] = $filter;
 }
 
-// Count the matches before choosing which ten to show.
 $count = $pdo->prepare('SELECT COUNT(*) FROM Week4Courses' . $where);
 $count->execute($params);
 $total = $count->fetchColumn();

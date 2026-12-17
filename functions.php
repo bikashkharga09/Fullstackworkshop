@@ -1,5 +1,4 @@
 <?php
-// Read one text field from a form or from the address bar.
 function textField($fields, $name) {
     $value = $fields[$name] ?? '';
     return is_string($value) ? trim($value) : '';

@@ -14,7 +14,6 @@ try {
     exit('Could not connect. Check your username and password in config.php.');
 }
 
-// Check that a submitted form came from this session.
 session_start();
 if (!isset($_SESSION['token'])) {
     $_SESSION['token'] = bin2hex(random_bytes(16));
